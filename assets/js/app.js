@@ -13,9 +13,9 @@ import {
   applyTheme, storedTheme, resolveTheme, lightSchemeQuery,
   applyMotion, storedMotion, defaultMotion, motionLevel, motionReduced, MOTION_LEVELS,
   initPrefMenu, scrollBehaviour, reducedMotionQuery
-} from './core.js?v=31.1.0';
-import { projectData } from './project-data.js?v=31.1.0';
-import { initCoverage } from './charts.js?v=31.1.0';
+} from './core.js?v=31.1.1';
+import { projectData } from './project-data.js?v=31.1.1';
+import { initCoverage } from './charts.js?v=31.1.1';
 
 root.classList.remove('no-js');
 root.classList.add('js');
@@ -322,7 +322,7 @@ const commands = [
   { label: 'Copy email address', description: 'sarmadsaeed2002@gmail.com', hint: 'Copy', icon: 'icon-copy', keywords: 'email copy clipboard contact', run: async () => showToast(await copyText('sarmadsaeed2002@gmail.com') ? 'Email copied to clipboard' : 'Unable to copy email') },
   { label: 'Copy link to this page', description: 'Share the portfolio', hint: 'Copy', icon: 'icon-link', keywords: 'share copy link url', run: async () => showToast(await copyText(window.location.href) ? 'Link copied to clipboard' : 'Unable to copy link') },
   { label: 'Print this page', description: 'Forensic print layout', hint: 'Print', icon: 'icon-print', keywords: 'print pdf export report', run: () => window.print() },
-  { label: 'Open LinkedIn', description: 'linkedin.com/in/sarmad-saeed-845a7b267', hint: 'External', icon: 'icon-arrow-up-right', keywords: 'linkedin social profile', run: () => window.open('https://www.linkedin.com/in/sarmad-saeed-845a7b267', '_blank', 'noopener,noreferrer') },
+  { label: 'Open LinkedIn', description: 'linkedin.com/in/sarmad-saeed-cyber', hint: 'External', icon: 'icon-arrow-up-right', keywords: 'linkedin social profile', run: () => window.open('https://www.linkedin.com/in/sarmad-saeed-cyber', '_blank', 'noopener,noreferrer') },
   { label: 'Open GitHub', description: 'github.com/GhauriBoy295', hint: 'External', icon: 'icon-arrow-up-right', keywords: 'github code repository', run: () => window.open('https://github.com/GhauriBoy295', '_blank', 'noopener,noreferrer') },
   { label: 'Keyboard shortcuts', description: 'Every keyboard control', hint: '?', icon: 'icon-command', keywords: 'keyboard shortcuts help keys', run: openShortcuts }
 ];
