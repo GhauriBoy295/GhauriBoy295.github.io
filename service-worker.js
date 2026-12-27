@@ -13,17 +13,17 @@
    Documents and CV files are intentionally not precached — they are large and
    rarely needed offline. They still cache on first use via the asset path. */
 
-const CACHE_VERSION = 'v31-1-1';
+const CACHE_VERSION = 'v32-0-0';
 const SHELL_CACHE = `portfolio-shell-${CACHE_VERSION}`;
 
 /* Must match the query strings the document and the module graph actually
    request, or the precache stores URLs the page never asks for and the
    largest assets silently fall through to the network. Keep ASSET_REV in step
    with the ?v= values in index.html and in the import specifiers in app.js. */
-const ASSET_REV = '31.1.1';
+const ASSET_REV = '32.0.0';
 
-const CSS_MODULES = ['tokens', 'base', 'shell', 'hero', 'sections', 'missions', 'overlays', 'motion', 'print'];
-const JS_MODULES = ['app', 'core', 'project-data', 'charts'];
+const CSS_MODULES = ['tokens', 'base', 'shell', 'hero', 'sections', 'missions', 'lab', 'overlays', 'motion', 'print'];
+const JS_MODULES = ['app', 'core', 'project-data', 'charts', 'engine3d', 'hero3d', 'lab'];
 
 /* Fonts are precached: they are part of the shell, and a swap-in font that
    only arrives online would make the offline copy look different. */
@@ -45,6 +45,7 @@ const SHELL_ASSETS = [
   'apple-touch-icon.png',
   'site.webmanifest',
   '404.html',
+  ...['randomness', 'ics-ids', 'dfir', 'assessment', 'blood-bank'].map((name) => `assets/art/${name}.svg`),
   'assets/social-preview.png'
 ];
 

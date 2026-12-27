@@ -105,6 +105,7 @@
    follows the classification's semantic colour. */
 .mission-cover {
   --accent: var(--secure);
+  position: relative;
   display: grid;
   align-content: space-between;
   gap: var(--space-4);
@@ -118,6 +119,18 @@
 .mission[data-class="research"] .mission-cover { --accent: var(--cyan); }
 .mission[data-class="offensive"] .mission-cover { --accent: var(--incident); }
 .mission[data-class="development"] .mission-cover { --accent: var(--violet); }
+
+/* Original isometric artwork of the project's subject, edge to edge above the
+   work phases. It has its own dark ground, so it reads the same in both themes. */
+.cover-art {
+  width: calc(100% + 2 * var(--space-5));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  margin: calc(var(--space-4) * -1) calc(var(--space-5) * -1) 0;
+  background: #0D141E;
+}
 
 .cover-top {
   display: flex;

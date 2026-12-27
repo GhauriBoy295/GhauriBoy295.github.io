@@ -61,6 +61,8 @@
   .command,
   .sheet,
   .hero-actions,
+  .hero-scene,
+  .lab,
   .hero::before,
   .hero::after,
   .cases-index,
@@ -87,11 +89,10 @@
   h3 { font-size: 12pt; }
 
   /* H01 on paper: a plain list of report titles, no backing sheets. */
-  .dossier { padding: 0; }
-  .dossier::before,
-  .dossier::after { display: none; }
+  .dossier { box-shadow: none; }
+  .dossier-list { grid-template-columns: minmax(0, 1fr); }
 
-  .dossier-sheet,
+  .dossier,
   .mission,
   .case,
   .edu-card,

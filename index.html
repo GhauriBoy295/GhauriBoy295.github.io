@@ -36,16 +36,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap">
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/base.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/shell.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/hero.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/sections.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/missions.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/overlays.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/motion.css?v=31.1.1">
-  <link rel="stylesheet" href="assets/css/print.css?v=31.1.1">
-  <script type="module" src="assets/js/app.js?v=31.1.1"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/base.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/shell.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/hero.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/sections.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/missions.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/lab.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/overlays.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/motion.css?v=32.0.0">
+  <link rel="stylesheet" href="assets/css/print.css?v=32.0.0">
+  <script type="module" src="assets/js/app.js?v=32.0.0"></script>
 
   <script>
     /* Resolve both preferences before first paint.
@@ -154,7 +155,7 @@
         </a>
 
         <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-          <a href="#home">Home</a>
+          <a href="#lab">Lab</a>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="#education">Education</a>
@@ -210,6 +211,7 @@
             </summary>
             <nav class="nav-menu-panel" aria-label="Primary">
               <a href="#home">Home</a>
+              <a href="#lab">Lab</a>
               <a href="#projects">Projects</a>
               <a href="#about">About</a>
               <a href="#education">Education</a>
@@ -277,10 +279,19 @@
               </details>
             </div>
 
+            <!-- Hero scene: a 3D index of the case studies. Hidden from
+                 assistive technology because the list below carries the same
+                 links; hidden without script and in print. -->
+            <figure class="hero-scene">
+              <canvas id="heroScene" aria-hidden="true"></canvas>
+              <figcaption>Drag to rotate. Each point opens a case study.</figcaption>
+            </figure>
+          </div>
+
             <!-- H01 — Evidence Dossier: a forensic-style index of the
                  documented case studies. Without JS it is an ordinary list of
                  links to the static case-study articles below. -->
-            <aside class="dossier reveal" data-reveal="up" data-delay="80" aria-labelledby="dossierTitle">
+            <aside class="dossier" aria-labelledby="dossierTitle">
               <div class="dossier-sheet">
                 <header class="dossier-head">
                   <p class="dossier-kicker">AEGIS NEXUS</p>
@@ -341,7 +352,6 @@
                 <p class="dossier-count"><span data-case-count>5</span> documented case studies</p>
               </div>
             </aside>
-          </div>
 
           <!-- Verified facts at a glance. Every value restates the profile
                facts above; nothing here is a metric or a claim of outcome. -->
@@ -363,6 +373,91 @@
               <dd><span data-case-count>5</span> case studies &middot; 2022&ndash;2026</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <!-- ============================ Security Lab ============================ -->
+      <!-- Working demonstrations, computed in the browser. Script-only, so the
+           whole section is hidden without JavaScript. -->
+      <section class="section lab" id="lab" aria-labelledby="labTitle">
+        <div class="shell">
+          <div class="section-head is-centred reveal">
+            <h2 id="labTitle">Security <span class="is-secure-text">Lab</span></h2>
+            <p>Three ideas behind my projects, working in 3D. Everything runs in your browser and nothing you type leaves it.</p>
+          </div>
+
+          <div class="lab-frame reveal">
+            <div class="lab-tabs" role="tablist" aria-label="Lab demonstrations">
+              <button class="lab-tab" type="button" role="tab" id="tabRandom" aria-controls="panelRandom" aria-selected="true">Break a random generator</button>
+              <button class="lab-tab" type="button" role="tab" id="tabNetwork" aria-controls="panelNetwork" aria-selected="false" tabindex="-1">Watch an industrial network</button>
+              <button class="lab-tab" type="button" role="tab" id="tabHash" aria-controls="panelHash" aria-selected="false" tabindex="-1">Tamper with evidence</button>
+            </div>
+
+            <div class="lab-panel" id="panelRandom" role="tabpanel" aria-labelledby="tabRandom">
+              <div class="lab-stage">
+                <canvas id="labRandom" role="img" tabindex="0" aria-label="3D cube of 3,000 points drawn from the selected generator. Arrow keys rotate it."></canvas>
+              </div>
+              <div class="lab-side">
+                <h3>Can you see the pattern?</h3>
+                <p>RANDU was a widely used generator in the 1960s and 70s. Each point here is three of its numbers in a row.</p>
+                <div class="lab-controls" role="group" aria-label="Generator">
+                  <button class="lab-btn" type="button" data-source="randu" aria-pressed="true">RANDU</button>
+                  <button class="lab-btn" type="button" data-source="secure" aria-pressed="false">Browser crypto</button>
+                </div>
+                <div class="lab-controls">
+                  <button class="lab-btn is-primary" type="button" id="labAlign">Line up the view</button>
+                  <button class="lab-btn" type="button" id="labSpin">Rotate again</button>
+                </div>
+                <dl class="lab-stats">
+                  <div><dt>Bits that are 1</dt><dd id="labOnes">&ndash;</dd></div>
+                  <div><dt>Entropy per byte</dt><dd id="labEntropy">&ndash;</dd></div>
+                  <div><dt>Points on RANDU&rsquo;s planes</dt><dd id="labPlanes">&ndash;</dd></div>
+                </dl>
+                <p class="lab-verdict" id="labRandomVerdict" role="status"></p>
+                <a class="lab-link" href="#case-randomness">Read the randomness testing case study</a>
+              </div>
+            </div>
+
+            <div class="lab-panel" id="panelNetwork" role="tabpanel" aria-labelledby="tabNetwork" hidden>
+              <div class="lab-stage">
+                <canvas id="labNetwork" role="img" tabindex="0" aria-label="3D stack of six network zones from enterprise IT down to the physical process. The list beside it gives every flow. Arrow keys rotate it."></canvas>
+              </div>
+              <div class="lab-side">
+                <h3>Which traffic does not belong?</h3>
+                <p>Each flow is checked against an allow-list. This is a generic simulated plant, not live data and not the network from my project.</p>
+                <div class="lab-controls" role="group" aria-label="Scenario">
+                  <button class="lab-btn" type="button" data-scenario="normal" aria-pressed="true">Normal traffic</button>
+                  <button class="lab-btn is-risk" type="button" data-scenario="bypass" aria-pressed="false">Skip the DMZ</button>
+                  <button class="lab-btn is-risk" type="button" data-scenario="rogue" aria-pressed="false">Plug in a laptop</button>
+                </div>
+                <ul class="lab-flows" id="labFlows"></ul>
+                <p class="lab-verdict" id="labNetworkVerdict" role="status"></p>
+                <a class="lab-link" href="#case-ics-ids">Read the ICS intrusion detection case study</a>
+              </div>
+            </div>
+
+            <div class="lab-panel" id="panelHash" role="tabpanel" aria-labelledby="tabHash" hidden>
+              <div class="lab-stage">
+                <canvas id="labHash" role="img" tabindex="0" aria-label="The 256 bits of the working copy&rsquo;s SHA-256 hash as blocks. Changed bits stand up in red. Arrow keys rotate it."></canvas>
+              </div>
+              <div class="lab-side">
+                <h3>Has the evidence been changed?</h3>
+                <p>Edit either note. Changing a single character alters about half of the 256 bits.</p>
+                <label class="lab-field">Recorded evidence<input id="labOriginal" type="text" autocomplete="off" spellcheck="false" value="Exhibit A: laptop image, 512 GB"></label>
+                <label class="lab-field">Working copy<input id="labCopy" type="text" autocomplete="off" spellcheck="false" value="Exhibit A: laptop image, 512 GB"></label>
+                <div class="lab-controls">
+                  <button class="lab-btn is-risk" type="button" id="labTamper">Change one character</button>
+                  <button class="lab-btn" type="button" id="labRestore">Restore the copy</button>
+                </div>
+                <dl class="lab-hashes">
+                  <div><dt>Recorded SHA-256</dt><dd id="labHashA">&ndash;</dd></div>
+                  <div><dt>Copy SHA-256</dt><dd id="labHashB">&ndash;</dd></div>
+                </dl>
+                <p class="lab-verdict" id="labHashVerdict" role="status"></p>
+                <a class="lab-link" href="#case-dfir">Read the digital forensics case study</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -399,6 +494,7 @@
               <!-- Typographic cover: the case study's own four documented work
                    phases. A process outline, not a result or measurement. -->
               <div class="mission-cover" aria-hidden="true">
+                <img class="cover-art" src="assets/art/randomness.svg" width="480" height="240" alt="" loading="lazy" decoding="async">
                 <p class="cover-top"><span class="cover-no">01</span><span>NIST CSF &middot; Protect</span></p>
                 <ol class="cover-steps"><li>Scope</li><li>Workflow</li><li>Analysis</li><li>Write-up</li></ol>
               </div>
@@ -422,6 +518,7 @@
               <!-- Typographic cover: the case study's own four documented work
                    phases. A process outline, not a result or measurement. -->
               <div class="mission-cover" aria-hidden="true">
+                <img class="cover-art" src="assets/art/ics-ids.svg" width="480" height="240" alt="" loading="lazy" decoding="async">
                 <p class="cover-top"><span class="cover-no">02</span><span>NIST CSF &middot; Detect</span></p>
                 <ol class="cover-steps"><li>Environment</li><li>Threat mapping</li><li>Detection logic</li><li>Presentation</li></ol>
               </div>
@@ -445,6 +542,7 @@
               <!-- Typographic cover: the case study's own four documented work
                    phases. A process outline, not a result or measurement. -->
               <div class="mission-cover" aria-hidden="true">
+                <img class="cover-art" src="assets/art/dfir.svg" width="480" height="240" alt="" loading="lazy" decoding="async">
                 <p class="cover-top"><span class="cover-no">03</span><span>NIST CSF &middot; Respond</span></p>
                 <ol class="cover-steps"><li>Acquisition</li><li>Examination</li><li>Analysis</li><li>Reporting</li></ol>
               </div>
@@ -468,6 +566,7 @@
               <!-- Typographic cover: the case study's own four documented work
                    phases. A process outline, not a result or measurement. -->
               <div class="mission-cover" aria-hidden="true">
+                <img class="cover-art" src="assets/art/assessment.svg" width="480" height="240" alt="" loading="lazy" decoding="async">
                 <p class="cover-top"><span class="cover-no">04</span><span>NIST CSF &middot; Identify</span></p>
                 <ol class="cover-steps"><li>Scope</li><li>Reconnaissance</li><li>Validation</li><li>Write-up</li></ol>
               </div>
@@ -491,6 +590,7 @@
               <!-- Typographic cover: the case study's own four documented work
                    phases. A process outline, not a result or measurement. -->
               <div class="mission-cover" aria-hidden="true">
+                <img class="cover-art" src="assets/art/blood-bank.svg" width="480" height="240" alt="" loading="lazy" decoding="async">
                 <p class="cover-top"><span class="cover-no">05</span><span>No CSF function documented</span></p>
                 <ol class="cover-steps"><li>Requirements</li><li>Modelling</li><li>Implementation</li><li>Queries</li></ol>
               </div>
@@ -1615,7 +1715,7 @@
 
       <div class="footer-legal">
         <p class="footer-status">
-          <span>Release 31.1.1</span>
+          <span>Release 32.0.0</span>
           <span>Status <span id="connectionState" class="is-online">Online</span></span>
           <span>Base United Kingdom</span>
           <span>Availability Worldwide</span>
@@ -1735,7 +1835,7 @@
       /* Without script, every reveal is shown and the JS-only controls are
          hidden so nothing is a dead button. All content stays in the document. */
       .reveal, .stagger > * { opacity: 1 !important; transform: none !important; }
-      .header-command, .pref, .back-to-top, .filters, #installApp, #printPage, [data-copy] { display: none !important; }
+      .header-command, .pref, .back-to-top, .filters, .hero-scene, .lab, a[href="#lab"], #installApp, #printPage, [data-copy] { display: none !important; }
     </style>
     <p style="max-width:70ch;margin:1rem auto;padding:1rem;border:1px solid var(--border);border-radius:12px;color:var(--text-2)">
       JavaScript is disabled, so the command palette and project filters are unavailable. Every project, the full case studies, the coverage table, the CV downloads and all contact details remain available below.
