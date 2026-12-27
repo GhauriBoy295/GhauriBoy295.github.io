@@ -78,6 +78,8 @@ jobs:
           for file in index.html service-worker.js site.webmanifest 404.html \
                       robots.txt sitemap.xml .nojekyll \
                       Sarmad_Saeed_CV.pdf Sarmad_Saeed_CV.docx \
+                      Sarmad_Saeed_CV_Penetration_Tester.pdf Sarmad_Saeed_CV_Penetration_Tester.docx \
+                      Sarmad_Saeed_CV_Digital_Forensics.pdf Sarmad_Saeed_CV_Digital_Forensics.docx \
                       assets/social-preview.png; do
             test -f "$file" || { echo "Missing $file"; exit 1; }
           done

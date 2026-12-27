@@ -6,7 +6,7 @@
    a visible tab. At Calm and Off a scene is a still frame that redraws only
    when the visitor moves it or its data changes. */
 
-import { root, motionLevel, lowPower, coarseOrSmall } from './core.js?v=32.0.0';
+import { root, motionLevel, lowPower, coarseOrSmall } from './core.js?v=32.1.0';
 
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
