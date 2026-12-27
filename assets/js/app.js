@@ -13,11 +13,11 @@ import {
   applyTheme, storedTheme, resolveTheme, lightSchemeQuery,
   applyMotion, storedMotion, defaultMotion, motionLevel, motionReduced, MOTION_LEVELS,
   initPrefMenu, scrollBehaviour, reducedMotionQuery, finePointerQuery
-} from './core.js?v=32.0.0';
-import { projectData } from './project-data.js?v=32.0.0';
-import { initCoverage } from './charts.js?v=32.0.0';
-import { initHeroScene } from './hero3d.js?v=32.0.0';
-import { initLab } from './lab.js?v=32.0.0';
+} from './core.js?v=32.1.0';
+import { projectData } from './project-data.js?v=32.1.0';
+import { initCoverage } from './charts.js?v=32.1.0';
+import { initHeroScene } from './hero3d.js?v=32.1.0';
+import { initLab } from './lab.js?v=32.1.0';
 
 root.classList.remove('no-js');
 root.classList.add('js');
@@ -325,8 +325,10 @@ const commands = [
     keywords: `motion animation ${level} reduce accessibility`,
     run: () => { applyMotion(level, true); motionMenu.sync(); revealAll(); showToast(`Motion: ${level}`); }
   })),
-  { label: 'Download CV (PDF)', description: 'Sarmad_Saeed_CV.pdf', hint: 'PDF', icon: 'icon-download', keywords: 'cv resume curriculum vitae pdf download', run: () => downloadFile('Sarmad_Saeed_CV.pdf') },
-  { label: 'Download CV (DOCX)', description: 'Sarmad_Saeed_CV.docx', hint: 'DOCX', icon: 'icon-download', keywords: 'cv resume curriculum vitae docx word download', run: () => downloadFile('Sarmad_Saeed_CV.docx') },
+  { label: 'Download SOC analyst CV', description: 'PDF', hint: 'PDF', icon: 'icon-download', keywords: 'cv resume curriculum vitae pdf download soc analyst', run: () => downloadFile('Sarmad_Saeed_CV.pdf') },
+  { label: 'Download penetration tester CV', description: 'PDF', hint: 'PDF', icon: 'icon-download', keywords: 'cv resume curriculum vitae pdf download pentest', run: () => downloadFile('Sarmad_Saeed_CV_Penetration_Tester.pdf') },
+  { label: 'Download digital forensics CV', description: 'PDF', hint: 'PDF', icon: 'icon-download', keywords: 'cv resume curriculum vitae pdf download dfir', run: () => downloadFile('Sarmad_Saeed_CV_Digital_Forensics.pdf') },
+  { label: 'See all CV downloads', description: 'PDF and Word, by role', hint: 'CV', icon: 'icon-download', keywords: 'cv resume docx word download', run: () => goTo('#cv') },
   { label: 'Copy email address', description: 'sarmadsaeed2002@gmail.com', hint: 'Copy', icon: 'icon-copy', keywords: 'email copy clipboard contact', run: async () => showToast(await copyText('sarmadsaeed2002@gmail.com') ? 'Email copied to clipboard' : 'Unable to copy email') },
   { label: 'Copy link to this page', description: 'Share the portfolio', hint: 'Copy', icon: 'icon-link', keywords: 'share copy link url', run: async () => showToast(await copyText(window.location.href) ? 'Link copied to clipboard' : 'Unable to copy link') },
   { label: 'Print this page', description: 'Forensic print layout', hint: 'Print', icon: 'icon-print', keywords: 'print pdf export report', run: () => window.print() },

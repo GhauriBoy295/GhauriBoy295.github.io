@@ -12,7 +12,7 @@ design influences distinct jobs:
 | Red Cell / Blue Team | Strict red/green meaning; paired assessment-stage vs defensive-control comparison |
 | Neo-Forensics | Evidence Dossier, static case studies, work-sequence timelines, light theme, print |
 
-**Current release: `32.0.0`** (`CACHE_VERSION = 'v32-0-0'`, `ASSET_REV = '32.0.0'`).
+**Current release: `32.1.0`** (`CACHE_VERSION = 'v32-1-0'`, `ASSET_REV = '32.1.0'`).
 
 ## Where it is published
 
@@ -81,8 +81,9 @@ assets/
   social-preview.png/.svg
   linkedin-banner.png/.svg  1584 x 396 profile banner
   icon-source.svg
-Sarmad_Saeed_CV.pdf        linked from the site
-Sarmad_Saeed_CV.docx       linked from the site
+Sarmad_Saeed_CV.*                      SOC analyst CV, PDF and Word
+Sarmad_Saeed_CV_Penetration_Tester.*   penetration tester CV
+Sarmad_Saeed_CV_Digital_Forensics.*    digital forensics CV
 README.md                  this file
 CLAUDE.md                  content + engineering + git contract
 ```
@@ -113,8 +114,8 @@ CLAUDE.md                  content + engineering + git contract
 - **Colours and tokens** are in `assets/css/tokens.css`, defined once per theme.
   Breakpoints are in `em` and type in `rem`, so layout follows the browser's
   text-size setting — keep new ones that way.
-- **CV:** replace `Sarmad_Saeed_CV.pdf` and `Sarmad_Saeed_CV.docx` in place,
-  keeping the filenames (they are linked from the markup).
+- **CV:** replace the three `Sarmad_Saeed_CV*` PDF and Word pairs in place,
+  keeping the filenames (the `#cv` chooser in Contact links to them).
 
 ## Asset revision
 

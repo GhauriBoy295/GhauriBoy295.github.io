@@ -36,17 +36,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap">
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/base.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/shell.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/hero.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/sections.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/missions.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/lab.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/overlays.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/motion.css?v=32.0.0">
-  <link rel="stylesheet" href="assets/css/print.css?v=32.0.0">
-  <script type="module" src="assets/js/app.js?v=32.0.0"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/base.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/shell.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/hero.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/sections.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/missions.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/lab.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/overlays.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/motion.css?v=32.1.0">
+  <link rel="stylesheet" href="assets/css/print.css?v=32.1.0">
+  <script type="module" src="assets/js/app.js?v=32.1.0"></script>
 
   <script>
     /* Resolve both preferences before first paint.
@@ -194,7 +194,7 @@
             </div>
           </div>
 
-          <a class="btn btn-primary header-cv" href="Sarmad_Saeed_CV.pdf" download>
+          <a class="btn btn-primary header-cv" href="#cv">
             <span>Download CV</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
           </a>
@@ -219,7 +219,7 @@
               <a href="#skills">Skills</a>
               <a href="#certifications">Certifications</a>
               <a href="#contact">Contact</a>
-              <a class="nav-menu-cv" href="Sarmad_Saeed_CV.pdf" download>Download CV (PDF)</a>
+              <a class="nav-menu-cv" href="#cv">Download CV</a>
             </nav>
           </details>
         </div>
@@ -256,9 +256,9 @@
                   <span>View projects</span>
                   <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                 </a>
-                <a class="btn btn-secondary" href="Sarmad_Saeed_CV.pdf" download>
+                <a class="btn btn-secondary" href="#cv">
                   <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
-                  <span>Download CV (PDF)</span>
+                  <span>Download CV</span>
                 </a>
                 <a class="btn btn-ghost" href="#contact">
                   <span>Contact</span>
@@ -1005,7 +1005,7 @@
                 <time datetime="2025-04">Apr 2025&ndash;present</time>
                 <div class="timeline-body">
                   <span class="timeline-kind">Role</span>
-                  <a href="#experience"><strong>E-commerce Operations / eBay Account Management</strong></a>
+                  <a href="#experience"><strong>Marketing and Commercial Manager</strong></a>
                   <span class="timeline-place">Trezlon Ltd, United Kingdom</span>
                 </div>
               </li>
@@ -1098,7 +1098,7 @@
                 <span class="ticket-class">OPERATIONS</span>
                 <span class="ticket-ref">#OPS-002</span>
                 <div class="ticket-title">
-                  <h3>E-commerce Operations / eBay Account Management</h3>
+                  <h3>Marketing and Commercial Manager</h3>
                   <p>Trezlon Ltd &mdash; United Kingdom</p>
                 </div>
                 <div class="ticket-meta">
@@ -1635,14 +1635,22 @@
                 <div><span>Source</span><strong>This portfolio on GitHub</strong></div>
                 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
               </a>
-              <a href="Sarmad_Saeed_CV.pdf" download>
-                <div><span>Curriculum vitae</span><strong>Download PDF</strong></div>
-                <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
-              </a>
-              <a href="Sarmad_Saeed_CV.docx" download>
-                <div><span>Editable document</span><strong>Download DOCX</strong></div>
-                <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
-              </a>
+              <!-- One CV per target role. Every "Download CV" control on the
+                   page leads here, so nobody receives the wrong version. -->
+              <section class="cv-choice" id="cv" aria-labelledby="cvTitle">
+                <h3 id="cvTitle">Download my CV</h3>
+                <ul>
+                  <li><strong>SOC analyst</strong>
+                    <a href="Sarmad_Saeed_CV.pdf" download aria-label="SOC analyst CV, PDF">PDF</a>
+                    <a href="Sarmad_Saeed_CV.docx" download aria-label="SOC analyst CV, Word">Word</a></li>
+                  <li><strong>Penetration tester</strong>
+                    <a href="Sarmad_Saeed_CV_Penetration_Tester.pdf" download aria-label="Penetration tester CV, PDF">PDF</a>
+                    <a href="Sarmad_Saeed_CV_Penetration_Tester.docx" download aria-label="Penetration tester CV, Word">Word</a></li>
+                  <li><strong>Digital forensics</strong>
+                    <a href="Sarmad_Saeed_CV_Digital_Forensics.pdf" download aria-label="Digital forensics CV, PDF">PDF</a>
+                    <a href="Sarmad_Saeed_CV_Digital_Forensics.docx" download aria-label="Digital forensics CV, Word">Word</a></li>
+                </ul>
+              </section>
             </div>
           </div>
         </div>
@@ -1715,7 +1723,7 @@
 
       <div class="footer-legal">
         <p class="footer-status">
-          <span>Release 32.0.0</span>
+          <span>Release 32.1.0</span>
           <span>Status <span id="connectionState" class="is-online">Online</span></span>
           <span>Base United Kingdom</span>
           <span>Availability Worldwide</span>
