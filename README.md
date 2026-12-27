@@ -12,7 +12,7 @@ design influences distinct jobs:
 | Red Cell / Blue Team | Strict red/green meaning; paired assessment-stage vs defensive-control comparison |
 | Neo-Forensics | Evidence Dossier, static case studies, work-sequence timelines, light theme, print |
 
-**Current release: `31.1.0`** (`CACHE_VERSION = 'v31-1-0'`, `ASSET_REV = '31.1.0'`).
+**Current release: `31.1.1`** (`CACHE_VERSION = 'v31-1-1'`, `ASSET_REV = '31.1.1'`).
 
 ## Where it is published
 
@@ -32,7 +32,7 @@ build step and no server-side component: **merging to `main` is the deploy.**
 - **Undergraduate:** Bachelor of Cyber Security, Air University, 2020–2024
 - **Current base:** United Kingdom
 - **Opportunity availability:** Worldwide — remote, hybrid, on-site and relocation
-- **LinkedIn:** <https://www.linkedin.com/in/sarmad-saeed-845a7b267>
+- **LinkedIn:** <https://www.linkedin.com/in/sarmad-saeed-cyber>
 - **GitHub:** <https://github.com/GhauriBoy295>
 
 Nothing on the site claims a certification, employer, client, measured result,
