@@ -51,7 +51,7 @@
 /* Two columns once there is room; identity leads, dossier follows below on
    mobile. 960px matches the content's natural stacking point. */
 @media (min-width: 60em) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); align-items: start; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
 }
 
 /* ---------- Identity ---------- */
@@ -205,134 +205,88 @@
 
 .hero-facts dd { margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--text-1); }
 
-/* ---------- H01 — Evidence Dossier ----------
-   A reserved padding box holds the two backing sheets so they can never push
-   the page sideways; the real sheet sits at the top-left of that box. */
+/* ---------- Hero scene ----------
+   Space is reserved from first paint, so starting the canvas moves nothing. */
+.hero-scene {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.hero-scene canvas {
+  width: 100%;
+  height: clamp(20rem, 92vw, 27rem);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-scene canvas:active { cursor: grabbing; }
+.hero-scene figcaption { font-size: 0.85rem; color: var(--text-3); }
+
+@media (min-width: 60em) {
+  .hero-scene canvas { height: clamp(27rem, 42vw, 34rem); }
+  .hero-scene { margin-top: calc(var(--space-6) * -1); }
+}
+
+/* ---------- Evidence Dossier ----------
+   The case-study index: one ruled row on wide screens, a list below that.
+   Pointing at an entry turns the hero scene to the matching point. */
 .dossier {
-  position: relative;
-  justify-self: stretch;
-  padding: 0 16px 16px 0;
-}
-
-@media (min-width: 60em) { .dossier { justify-self: end; width: 100%; max-width: 30rem; } }
-
-/* Two decorative backing sheets, 8px and 16px behind, inside the reserved
-   padding so they cannot cause overflow. Removed on mobile and in print. */
-.dossier::before,
-.dossier::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  z-index: 0;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  background: var(--surface-1);
-  pointer-events: none;
-}
-
-.dossier::after { top: 16px; left: 16px; right: 0; bottom: 0; opacity: 0.6; }
-
-.dossier-sheet {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-5);
+  margin-top: clamp(var(--space-5), 3vw, var(--space-7));
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--surface-1);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--elev-rest);
   overflow: hidden;
 }
 
-/* A single hairline of the signature gradient across the top of the sheet —
-   the one place the mint/cyan/violet run survives, kept to 2px. */
-.dossier-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: var(--gradient-accent);
-}
+.dossier-head { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border-soft); }
+.dossier-kicker { display: none; }
+.dossier-count { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border-soft); font-size: 0.85rem; color: var(--text-3); }
+.dossier-head h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 
-.dossier-head { margin-bottom: var(--space-4); }
-
-.dossier-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.dossier-head h2 {
-  margin-top: 4px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-1);
-}
-
-.dossier-list {
-  display: grid;
-  gap: 2px;
-  border-top: 1px solid var(--border-soft);
-}
-
+.dossier-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .dossier-list li { border-bottom: 1px solid var(--border-soft); }
+.dossier-list li:last-child { border-bottom: 0; }
 
 .dossier-list a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
+  height: 100%;
   min-height: 64px;
-  padding: var(--space-3) var(--space-2);
-  border-left: 2px solid transparent;
-  color: inherit;
+  padding: var(--space-3) var(--space-5);
+  box-shadow: inset 0 0 0 var(--secure);
+  transition: background var(--duration-control) var(--ease-standard),
+              box-shadow var(--duration-control) var(--ease-standard);
 }
 
-.dossier-no {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-3);
-  padding-left: var(--space-2);
-}
-
-.dossier-body { display: grid; gap: 2px; }
-.dossier-body strong { font-size: 0.92rem; font-weight: 600; color: var(--text-1); line-height: 1.3; }
-.dossier-body small { font-size: 0.76rem; color: var(--text-3); }
-
+.dossier-no { font-family: var(--font-mono); font-size: 0.85rem; color: var(--secure); }
+.dossier-body { display: grid; gap: 4px; }
+.dossier-body strong { font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: var(--text-1); }
+.dossier-body small { font-size: 0.8rem; line-height: 1.4; color: var(--text-3); }
 .dossier-arrow { width: 16px; height: 16px; color: var(--text-3); }
 
-/* Hover/focus identify the active row in mint; transition only appears at the
-   Full motion level (see motion.css). */
 .dossier-list a:hover,
-.dossier-list a:focus-visible {
-  background: var(--surface-2);
-  border-left-color: var(--secure);
-  outline: none;
-}
-
+.dossier-list a.is-active,
+.dossier-list a:focus-visible { background: var(--surface-2); box-shadow: inset 0 3px 0 var(--secure); }
 .dossier-list a:hover .dossier-arrow,
-.dossier-list a:focus-visible .dossier-arrow { color: var(--secure); }
+.dossier-list a.is-active .dossier-arrow { color: var(--secure); }
+.dossier-list a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -3px; }
 
-.dossier-list a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-
-.dossier-count {
-  margin-top: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-}
-
-@media (width < 60em) {
-  .dossier { padding: 0; max-width: none; }
-  .dossier::before, .dossier::after { display: none; }
+@media (min-width: 60em) {
+  .dossier-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dossier-list li { border-bottom: 0; border-right: 1px solid var(--border-soft); }
+  .dossier-list li:last-child { border-right: 0; }
+  .dossier-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding-block: var(--space-4);
+  }
+  .dossier-body { grid-column: 1 / -1; grid-row: 2; align-content: start; }
 }
 
 /* ---------- Shared utilities retained from the old hero ----------

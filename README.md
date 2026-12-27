@@ -12,7 +12,7 @@ design influences distinct jobs:
 | Red Cell / Blue Team | Strict red/green meaning; paired assessment-stage vs defensive-control comparison |
 | Neo-Forensics | Evidence Dossier, static case studies, work-sequence timelines, light theme, print |
 
-**Current release: `31.1.1`** (`CACHE_VERSION = 'v31-1-1'`, `ASSET_REV = '31.1.1'`).
+**Current release: `32.0.0`** (`CACHE_VERSION = 'v32-0-0'`, `ASSET_REV = '32.0.0'`).
 
 ## Where it is published
 
@@ -44,7 +44,11 @@ that have no public verification link. These rules are enforced in CI — see
 ## Main features
 
 - Loads straight into an identity-first hero — no welcome gate or loading screen
-- **Evidence Dossier**: a linked index of the documented case studies beside the hero
+- **3D hero scene**: a shield in a rotating network whose five points open the five case studies (`hero3d.js`)
+- **Security Lab** (`#lab`): three in-browser 3D demonstrations — RANDU against the browser's cryptographic generator, an allow-list monitor on a generic simulated plant, and SHA-256 evidence tampering (`lab.js`). Nothing is sent anywhere and nothing is presented as live data
+- Dependency-free canvas engine (`engine3d.js`) that draws continuously only at Full motion, on screen, on capable pointer devices; elsewhere scenes are still frames that can be turned by hand
+- Original isometric illustrations for each project (`assets/art/`)
+- **Evidence Dossier**: a linked index of the documented case studies below the hero
 - Project cards built around each report: verified context, problem, documented contribution, and a cover showing the report's own work phases
 - **Static case studies** (`#case-<id>`) — complete and deep-linkable without JavaScript
 - Case-study navigator: a sticky "On this page" index that tracks the article in view, plus copy-link and next-case on every case study

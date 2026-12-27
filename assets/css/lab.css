@@ -1,0 +1,173 @@
+/* AEGIS NEXUS v32 — Security Lab: one framed instrument, three demonstrations.
+   The 3D stage takes the space; explanation and controls sit beside it. */
+
+.lab-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--elev-rest);
+  overflow: hidden;
+}
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-tab {
+  min-height: 60px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-right: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: inset 0 -3px 0 transparent;
+  transition: background var(--duration-control) var(--ease-standard),
+              color var(--duration-control) var(--ease-standard),
+              box-shadow var(--duration-control) var(--ease-standard);
+}
+
+.lab-tab:last-child { border-right: 0; }
+.lab-tab:hover { color: var(--text-1); }
+.lab-tab:focus-visible { outline-offset: -4px; }
+
+.lab-tab[aria-selected="true"] {
+  background: var(--surface-1);
+  color: var(--text-1);
+  box-shadow: inset 0 -3px 0 var(--secure);
+}
+
+.lab-panel { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 60em) {
+  .lab-panel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+
+.lab-stage {
+  min-height: clamp(20rem, 80vw, 26rem);
+  background: radial-gradient(ellipse at 50% 45%, var(--surface-2), var(--obsidian) 72%);
+}
+
+@media (min-width: 60em) { .lab-stage { min-height: 38rem; } }
+
+.lab-stage canvas {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.lab-stage canvas:active { cursor: grabbing; }
+.lab-stage canvas:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+
+.lab-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 60em) {
+  .lab-side { border-top: 0; border-left: 1px solid var(--border); padding: var(--space-6); }
+}
+
+.lab-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.lab-btn {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background var(--duration-control) var(--ease-standard),
+              border-color var(--duration-control) var(--ease-standard),
+              color var(--duration-control) var(--ease-standard);
+}
+
+.lab-btn:hover { border-color: var(--secure); }
+.lab-btn.is-risk:hover { border-color: var(--incident); }
+.lab-btn.is-primary { border-color: var(--secure); color: var(--secure); }
+.lab-btn[aria-pressed="true"] { border-color: var(--secure); background: var(--secure); color: var(--secure-ink); }
+.lab-btn.is-risk[aria-pressed="true"] { border-color: var(--incident); background: var(--incident); color: var(--incident-ink); }
+
+.lab-stats { display: grid; gap: 0; margin: 0; }
+
+.lab-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.lab-stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.lab-side dd[data-state="fail"] { color: var(--incident); }
+.lab-side dd[data-state="pass"] { color: var(--secure); }
+
+/* Reserved height: results change length, the controls above must not move. */
+.lab-verdict { min-height: 5.2em; color: var(--text-1); }
+
+.lab-link {
+  margin-top: auto;
+  padding-block: var(--space-2);
+  font-weight: 650;
+  color: var(--secure);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lab-flows { display: grid; }
+
+.lab-flows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.lab-flows span { display: grid; line-height: 1.35; }
+.lab-flows strong { font-size: 0.9rem; font-weight: 600; color: var(--text-1); }
+.lab-flows small { font-size: 0.8rem; color: var(--text-3); }
+.lab-flows em { font-style: normal; font-size: 0.85rem; font-weight: 650; color: var(--secure); }
+.lab-flows [data-state="flagged"] { padding-inline: var(--space-3); background: var(--incident-soft); }
+.lab-flows [data-state="flagged"] em { color: var(--incident); }
+.lab-flows [data-state="flagged"] small { color: var(--text-2); }
+
+.lab-field { display: grid; gap: var(--space-1); font-size: 0.875rem; font-weight: 600; color: var(--text-1); }
+
+.lab-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.lab-hashes { display: grid; gap: var(--space-3); margin: 0; }
+.lab-hashes dt { font-size: 0.8rem; color: var(--text-3); }
+
+.lab-hashes dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--text-1);
+}
+
+@media (width < 35em) {
+  .lab-tab { padding-inline: var(--space-2); font-size: 0.85rem; }
+}

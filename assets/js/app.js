@@ -12,10 +12,12 @@ import {
   $, $$, el, root, svgIcon, showToast, copyText,
   applyTheme, storedTheme, resolveTheme, lightSchemeQuery,
   applyMotion, storedMotion, defaultMotion, motionLevel, motionReduced, MOTION_LEVELS,
-  initPrefMenu, scrollBehaviour, reducedMotionQuery
-} from './core.js?v=31.1.1';
-import { projectData } from './project-data.js?v=31.1.1';
-import { initCoverage } from './charts.js?v=31.1.1';
+  initPrefMenu, scrollBehaviour, reducedMotionQuery, finePointerQuery
+} from './core.js?v=32.0.0';
+import { projectData } from './project-data.js?v=32.0.0';
+import { initCoverage } from './charts.js?v=32.0.0';
+import { initHeroScene } from './hero3d.js?v=32.0.0';
+import { initLab } from './lab.js?v=32.0.0';
 
 root.classList.remove('no-js');
 root.classList.add('js');
@@ -251,7 +253,12 @@ function initFilters() {
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
       buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      apply(button.dataset.filter || 'all', button.dataset.label || button.textContent.trim());
+      const update = () => apply(button.dataset.filter || 'all', button.dataset.label || button.textContent.trim());
+      // Cards glide to their new places where the browser supports it.
+      if (document.startViewTransition && !motionReduced()) {
+        root.classList.add('is-filtering');
+        document.startViewTransition(update).finished.finally(() => root.classList.remove('is-filtering'));
+      } else update();
     });
   });
 
@@ -292,6 +299,7 @@ const commands = [
   { label: 'Go to Timeline', description: 'Degrees, roles and projects in date order', hint: '01', icon: 'icon-activity', keywords: 'timeline history career journey dates chronology', run: () => goTo('#timelineTitle') },
   { label: 'Go to Education', description: 'MSc Cyber Security and BSc Cyber Security', hint: '02', icon: 'icon-graduation', keywords: 'education degree university chester air', run: () => goTo('#education') },
   { label: 'Go to Experience', description: 'ICS internship and current operations role', hint: '03', icon: 'icon-briefcase', keywords: 'experience work trezlon phi-tech internship', run: () => goTo('#experience') },
+  { label: 'Go to Security Lab', description: 'Interactive 3D security demonstrations', hint: 'Lab', icon: 'icon-shield', keywords: 'lab 3d demo randomness randu ics network hash sha256 evidence', run: () => goTo('#lab') },
   { label: 'Go to Projects', description: 'Projects and case studies', hint: '04', icon: 'icon-code', keywords: 'projects work case studies portfolio', run: () => goTo('#projects') },
   { label: 'Go to Skills', description: 'Capabilities, tooling and Red Cell / Blue Team', hint: '05', icon: 'icon-radar', keywords: 'skills tools technologies red blue nist', run: () => goTo('#skills') },
   { label: 'Go to Certifications', description: 'Verified credentials and course completions', hint: '06', icon: 'icon-certificate', keywords: 'certifications credentials courses coursera', run: () => goTo('#certifications') },
@@ -698,6 +706,33 @@ function initToolEvidence() {
   }
 }
 initToolEvidence();
+
+/* ================= 3D scenes =================
+   Decorative or self-contained: a failure here must never take the rest of
+   the page down with it. */
+[initHeroScene, initLab].forEach((start) => {
+  try { start(); } catch (error) { console.error('3D scene failed to start', error); }
+});
+
+/* ---------- Card depth ----------
+   Project cards lean a few degrees toward the pointer, at Full motion on a
+   precise pointer only. CSS owns the transform; this supplies the angles. */
+if (finePointerQuery.matches) {
+  $$('.mission').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (motionReduced()) return;
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      card.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+    });
+  });
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
