@@ -8,8 +8,8 @@
    network     flows checked against an allow-list on a generic zone model
    integrity   SHA-256 of an evidence note before and after an edit */
 
-import { $, $$, el } from './core.js?v=32.1.0';
-import { Stage, rgba, mix, box, poly, lerp } from './engine3d.js?v=32.1.0';
+import { $, $$, el } from './core.js?v=32.1.1';
+import { Stage, rgba, mix, box, poly, lerp } from './engine3d.js?v=32.1.1';
 
 const TRIPLES = 3000;
 const M = 2147483648;
