@@ -5,9 +5,9 @@
    only named points are the case studies, and the list beside it carries the
    same links for keyboard and assistive technology. */
 
-import { $, $$ } from './core.js?v=32.1.0';
-import { projectData, order } from './project-data.js?v=32.1.0';
-import { Stage, rgba, mix, poly, facing } from './engine3d.js?v=32.1.0';
+import { $, $$ } from './core.js?v=32.1.1';
+import { projectData, order } from './project-data.js?v=32.1.1';
+import { Stage, rgba, mix, poly, facing } from './engine3d.js?v=32.1.1';
 
 const TONE = { research: 'cyan', defence: 'secure', offensive: 'incident', development: 'violet-text' };
 const PLACES = [[0.42, 0.35], [-0.3, 1.5], [0.55, 2.75], [-0.45, 3.95], [0.12, 5.15]];

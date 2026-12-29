@@ -13,11 +13,11 @@ import {
   applyTheme, storedTheme, resolveTheme, lightSchemeQuery,
   applyMotion, storedMotion, defaultMotion, motionLevel, motionReduced, MOTION_LEVELS,
   initPrefMenu, scrollBehaviour, reducedMotionQuery, finePointerQuery
-} from './core.js?v=32.1.0';
-import { projectData } from './project-data.js?v=32.1.0';
-import { initCoverage } from './charts.js?v=32.1.0';
-import { initHeroScene } from './hero3d.js?v=32.1.0';
-import { initLab } from './lab.js?v=32.1.0';
+} from './core.js?v=32.1.1';
+import { projectData } from './project-data.js?v=32.1.1';
+import { initCoverage } from './charts.js?v=32.1.1';
+import { initHeroScene } from './hero3d.js?v=32.1.1';
+import { initLab } from './lab.js?v=32.1.1';
 
 root.classList.remove('no-js');
 root.classList.add('js');

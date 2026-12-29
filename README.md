@@ -12,7 +12,7 @@ design influences distinct jobs:
 | Red Cell / Blue Team | Strict red/green meaning; paired assessment-stage vs defensive-control comparison |
 | Neo-Forensics | Evidence Dossier, static case studies, work-sequence timelines, light theme, print |
 
-**Current release: `32.1.0`** (`CACHE_VERSION = 'v32-1-0'`, `ASSET_REV = '32.1.0'`).
+**Current release: `32.1.1`** (`CACHE_VERSION = 'v32-1-1'`, `ASSET_REV = '32.1.1'`).
 
 ## Where it is published
 
